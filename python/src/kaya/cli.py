@@ -18,6 +18,10 @@ def main() -> None:
     """Small checks for Markdown files."""
 
 
+def _plural(n: int, word: str) -> str:
+    return f"{n} {word if n == 1 else f'{word}s'}"
+
+
 @main.command()
 @FILES
 def stats(files: tuple[Path, ...]) -> None:
@@ -25,7 +29,8 @@ def stats(files: tuple[Path, ...]) -> None:
     for path in files:
         s = count(path.read_text(encoding="utf-8"))
         click.echo(
-            f"{path}: {s.lines} lines, {s.words} words, {s.headings} headings, "
+            f"{path}: {_plural(s.lines, 'line')}, {_plural(s.words, 'word')}, "
+            f"{_plural(s.headings, 'heading')}, "
             f"{s.minutes():.1f} min at {DEFAULT_WPM} words a minute"
         )
 
