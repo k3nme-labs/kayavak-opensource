@@ -18,6 +18,11 @@ def main() -> None:
     """Small checks for Markdown files."""
 
 
+def _plural(count: int, one: str, many: str) -> str:
+    """The noun that agrees with ``count``."""
+    return one if count == 1 else many
+
+
 @main.command()
 @FILES
 def stats(files: tuple[Path, ...]) -> None:
@@ -25,7 +30,9 @@ def stats(files: tuple[Path, ...]) -> None:
     for path in files:
         s = count(path.read_text(encoding="utf-8"))
         click.echo(
-            f"{path}: {s.lines} lines, {s.words} words, {s.headings} headings, "
+            f"{path}: {s.lines} {_plural(s.lines, 'line', 'lines')}, "
+            f"{s.words} {_plural(s.words, 'word', 'words')}, "
+            f"{s.headings} {_plural(s.headings, 'heading', 'headings')}, "
             f"{s.minutes():.1f} min at {DEFAULT_WPM} words a minute"
         )
 
