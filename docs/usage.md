@@ -15,7 +15,7 @@ Reading time assumes 200 words a minute, a common estimate for adults reading no
 ## Links: `kaya links`
 
 Reports links to local files that don't exist. Links to websites and to headings in the same file are not checked, so
-the command needs no network and you recieve an answer at once.
+the command needs no network and you receive an answer at once.
 
 ```text
 $ kaya links docs/*.md
